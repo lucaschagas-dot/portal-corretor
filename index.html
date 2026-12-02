@@ -6161,6 +6161,17 @@ function authLogout(){
     .vmp-sheet tr.is-head td{background:#e3f1fa;font-weight:700;color:#0b5a85}
     .vmp-sheet tr.is-head td.vmp-rn{background:var(--azure);color:#fff}
     .vmp-sheet tr.is-acima td{color:#a2aaad;font-style:italic}
+    .vmp-pl-wrap{max-height:52vh;overflow:auto}
+    .vmp-pl td{padding:0;position:relative}
+    .vmp-pl td.vmp-rn{padding:5px 9px;width:1%}
+    .vmp-pl tr.is-head td:not(.vmp-rn){padding:6px 9px}
+    .vmp-pl input{border:0;border-radius:0;width:100%;min-width:110px;padding:7px 9px;font:inherit;font-size:12.5px;color:#44546c;background:transparent;box-sizing:border-box}
+    .vmp-pl input:focus{outline:2px solid var(--azure);outline-offset:-2px;background:#fff}
+    .vmp-pl td.is-err{background:#fff6f5}
+    .vmp-pl td.is-err input{color:#b3261e}
+    .vmp-pl .vmp-ferr{padding:0 9px 4px;font-size:11px}
+    .vmp-pl .vmp-ferr:empty{display:none}
+    .vmp-pl .vmp-pl-acao{border:0;background:transparent;width:1%;padding:0 4px}
 
     .vmp-resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
     .vmp-resumo div{border:1px solid #e2e6eb;border-radius:4px;padding:10px 12px;background:#fff}
@@ -6195,6 +6206,23 @@ function authLogout(){
 
     .vmp-faixas{max-width:520px}
     .vmp-faixas input{max-width:120px;text-align:right}
+    .vmp-faixas-multi{max-width:none;overflow-x:auto}
+    .vmp-faixas-multi input{max-width:96px;min-width:72px}
+    .vmp-faixa-gth{vertical-align:bottom}
+    .vmp-faixa-gsub{display:block;font-weight:400;font-size:11px;color:#8a94a3;white-space:normal;margin-top:2px}
+    .vmp-faixa-subtot td{color:#586880;font-weight:600;background:#fafbfc}
+    .vmp-faixa-dica{font-size:13px;color:#586880;margin:0 0 10px}
+    .vmp-faixa-gcol{border-left:1px solid #dce0e8}
+    .vmp-faixa-sxhdr th{font-weight:500;font-size:12px}
+    .vmp-sexo-sw{margin:0 0 14px}
+    .vmp-switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#44546c;font-weight:600}
+    .vmp-switch input{position:absolute;opacity:0;width:1px;height:1px}
+    .vmp-switch-trilho{position:relative;width:36px;height:20px;border-radius:10px;background:#c8cdd4;transition:background .15s;flex:none}
+    .vmp-switch-trilho::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+    .vmp-switch input:checked + .vmp-switch-trilho{background:#009ddb}
+    .vmp-switch input:checked + .vmp-switch-trilho::after{left:18px}
+    .vmp-switch input:focus-visible + .vmp-switch-trilho{outline:2px solid #009ddb;outline-offset:2px}
+    .vmp-sexo-ajuda{font-size:12px;color:#8a94a3;margin:4px 0 0 46px}
 
     .vmp-res{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
     .vmp-res-box{border:1px solid #e2e6eb;border-radius:4px;padding:14px 16px}
@@ -6278,11 +6306,11 @@ function authLogout(){
             </button>
             <div class="vmp-cond-body" id="vmp-cond-body">
               <dl class="vmp-cond-grid">
-                <div class="vmp-cond-item"><dt>Limite de adesão</dt><dd>2 a 800 vidas</dd></div>
+                <div class="vmp-cond-item"><dt>Limite de adesão</dt><dd>3 a 100.000 vidas</dd></div>
                 <div class="vmp-cond-item"><dt>Idade para contratação</dt><dd>14 a 100 anos</dd></div>
                 <div class="vmp-cond-item"><dt>Tipos de capital</dt><dd>Uniforme, múltiplo salarial ou escalonado</dd></div>
-                <div class="vmp-cond-item"><dt>Comissão</dt><dd class="vmp-pendente">Mínimo e máximo a confirmar com Produto</dd></div>
-                <div class="vmp-cond-item"><dt>Agenciamento</dt><dd class="vmp-pendente">Mínimo e máximo a confirmar com Produto</dd></div>
+                <div class="vmp-cond-item"><dt>Comissão (corretagem)</dt><dd>Até 40%</dd></div>
+                <div class="vmp-cond-item"><dt>Agenciamento</dt><dd>Até 200%</dd></div>
               </dl>
               <p class="vmp-aviso" style="margin-top:12px">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="13" stroke="#b45309" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#b45309"/></svg>
@@ -6366,9 +6394,9 @@ function authLogout(){
                   <div>
                     <div class="vcalc-f" id="vmp-num-vidas-box">
                       <span class="vcalc-f-lbl">Número de Vidas Total <span class="vcalc-req">*</span></span>
-                      <input type="number" min="2" max="800" id="vmp-num-vidas" autocomplete="off" aria-label="Número de vidas total" aria-describedby="vmp-num-vidas-err" oninput="vmpOnVidas();vmpMudou()">
+                      <input type="number" min="3" max="100000" id="vmp-num-vidas" autocomplete="off" aria-label="Número de vidas total" aria-describedby="vmp-num-vidas-err" oninput="vmpOnVidas();vmpMudou()">
                     </div>
-                    <div class="vcalc-f-errtxt" id="vmp-num-vidas-err">Este produto aceita de 2 a 800 vidas.</div>
+                    <div class="vcalc-f-errtxt" id="vmp-num-vidas-err">Este produto aceita de 3 a 100.000 vidas.</div>
                   </div>
                 </div>
 
@@ -20176,7 +20204,7 @@ var VMP_STEPS = [
   {n: 4, nome: 'Complemento', sub: 'Dados da proposta'},
   {n: 5, nome: 'Proposta', sub: 'Assinatura e transmissão'}
 ];
-var VMP_LIM = {vidasMin: 2, vidasMax: 800, idadeMin: 14, idadeMax: 100, dps: 500000, taxa: 0.3119, tolerancia: 0.10};
+var VMP_LIM = {vidasMin: 3, vidasMax: 100000, idadeMin: 14, idadeMax: 100, dps: 500000, taxa: 0.3119, tolerancia: 0.10};
 var VMP_TIPOS = ['Sócios', 'Diretores', 'Funcionários'];
 var VMP_COBERTURAS = [
   '(M) – Morte',
@@ -20192,6 +20220,11 @@ var VMP_AJUDA_CAPITAL = {
   escalonado: 'Escalonado: a empresa define capitais diferentes por critério próprio, como cargo, tempo de casa ou faixa de renda. O capital de cada vida vem informado na massa.'
 };
 var VMP_COLS_AMOSTRA = ['Matrícula', 'Colaborador', 'Documento', 'Dt Nasc', 'Sexo', 'Cargo', 'Salário base', 'Filial (CNPJ)'];
+function vmpImpCols() {
+  var c = VMP_COLS_AMOSTRA.slice();
+  if (VMP.grupos.length > 1) c.splice(6, 0, 'Grupo');
+  return c;
+}
 var VMP_SIN = {
   nasc: ['dt nasc', 'data de nascimento', 'nascimento', 'data nasc'],
   nome: ['nome', 'colaborador', 'funcionário', 'segurado'],
@@ -20328,7 +20361,7 @@ function vmpNovoEstado() {
     step: 1, maxStep: 1,
     subs: [], subSeq: 0,
     grupos: [vmpNovoGrupo(1)], grupoSeq: 1,
-    modo: null, massa: null, tela: [], faixas: [],
+    modo: null, massa: null, tela: [], faixas: {}, faixasSexo: {}, porSexo: false,
     calc: null, cotacao: null, proposta: null,
     assinada: false, assinadaPor: '', massaImpl: null,
     docDps: null, docOutros: null, docAlvo: null,
@@ -20541,11 +20574,15 @@ function vmpAddGrupo() {
   VMP.grupos.push(g);
   vmpRenderGrupos();
   vmpMudou();
+  if (VMP.modo === 'faixa' || VMP.modo === 'tela') vmpRenderModo();
 }
 function vmpRemGrupo(id) {
   VMP.grupos = VMP.grupos.filter(function (g) { return g.id !== id; });
+  delete VMP.faixas[id];
+  delete VMP.faixasSexo[id];
   vmpRenderGrupos();
   vmpMudou();
+  if (VMP.modo === 'faixa' || VMP.modo === 'tela') vmpRenderModo();
 }
 function vmpGrupoSet(id, campo, valor, redesenha) {
   var g = vmpGrupo(id);
@@ -20561,6 +20598,7 @@ function vmpGrupoTipo(id, tipo, marcado) {
   if (marcado) g.tipos.push(tipo);
   vmpMudou();
   vmpRenderGrupos();
+  if (VMP.modo === 'faixa' || VMP.modo === 'tela') vmpRenderModo();
 }
 // Ao digitar um percentual, o outro completa 100%.
 function vmpGrupoPct(id, campo, el) {
@@ -20714,47 +20752,188 @@ function vmpVerVidas() {
 }
 
 // ---------- etapa 2 · digitar em tela ----------
-function vmpTelaNova() { return {nome: '', cpf: '', nasc: '', genero: '', capital: ''}; }
-function vmpTelaVazia(t) { return !t.nome && !t.cpf && !t.nasc && !t.genero && !t.capital; }
+function vmpTelaNova() { return {nome: '', cpf: '', nasc: '', genero: '', capital: '', grupo: ''}; }
+function vmpTelaVazia(t) { return !t.nome && !t.cpf && !t.nasc && !t.genero && !t.capital && !t.grupo; }
 function vmpTelaErro(t, campo) {
   if (vmpTelaVazia(t)) return '';
   if (campo === 'nasc') return vmpCriticaNasc(t.nasc);
   if (campo === 'cpf') return (t.cpf && !vmpCpfValido(t.cpf)) ? 'CPF inválido' : '';
+  if (campo === 'grupo') return (t.grupo && !vmpGrupoNumValido(t.grupo)) ? 'Use de 1 a ' + VMP.grupos.length : '';
   return '';
 }
 function vmpTelaValidas() {
-  return VMP.tela.filter(function (t) { return !vmpTelaVazia(t) && !vmpTelaErro(t, 'nasc') && !vmpTelaErro(t, 'cpf'); });
+  return VMP.tela.filter(function (t) { return !vmpTelaVazia(t) && !vmpTelaErro(t, 'nasc') && !vmpTelaErro(t, 'cpf') && !vmpTelaErro(t, 'grupo'); });
 }
 function vmpTelaComErro() {
-  return VMP.tela.filter(function (t) { return !vmpTelaVazia(t) && (vmpTelaErro(t, 'nasc') || vmpTelaErro(t, 'cpf')); }).length;
+  return VMP.tela.filter(function (t) { return !vmpTelaVazia(t) && (vmpTelaErro(t, 'nasc') || vmpTelaErro(t, 'cpf') || vmpTelaErro(t, 'grupo')); }).length;
+}
+function vmpGrupoNumNorm(v) {
+  var d = String(v == null ? '' : v).replace(/\D/g, '');
+  return d ? String(parseInt(d, 10)) : '';
+}
+function vmpGrupoNumValido(v) {
+  var n = parseInt(vmpGrupoNumNorm(v), 10);
+  return n >= 1 && n <= VMP.grupos.length;
 }
 function vmpTelaPrecisaCapital() {
   return VMP.grupos.some(function (g) { return g.tipoCapital !== 'uniforme'; });
 }
+function vmpTelaCols() {
+  var c = [
+    {k: 'nome', rot: 'Nome'},
+    {k: 'cpf', rot: 'CPF'},
+    {k: 'nasc', rot: 'Data de nascimento', obrig: true},
+    {k: 'genero', rot: 'Gênero (F/M)'}
+  ];
+  if (VMP.grupos.length > 1) c.push({k: 'grupo', rot: 'Grupo (1 a ' + VMP.grupos.length + ')'});
+  if (vmpTelaPrecisaCapital()) c.push({k: 'capital', rot: 'Capital ou salário (R$)'});
+  return c;
+}
+function vmpTelaCelula(t, i, col, ci) {
+  var n = i + 1, k = col.k;
+  var base = ' autocomplete="off" data-pl="' + i + '-' + ci + '" onpaste="vmpTelaColar(event,' + i + ',' + ci + ')" onkeydown="vmpTelaTecla(event,' + i + ',' + ci + ')"';
+  if (k === 'nome') return '<td><input type="text"' + base + ' value="' + vmpEsc(t.nome) + '" aria-label="Nome da vida ' + n + '" oninput="vmpTelaSet(' + i + ',\'nome\',this.value)"></td>';
+  if (k === 'cpf' || k === 'nasc') {
+    var e = vmpTelaErro(t, k), mask = k === 'cpf' ? 'maskCPF(this);' : 'maskDate(this);';
+    return '<td class="' + (e ? 'is-err' : '') + '"><input type="text" inputmode="numeric" maxlength="' + (k === 'cpf' ? 14 : 10) + '"' + (k === 'nasc' ? ' placeholder="dd/mm/aaaa"' : '') + base +
+      ' id="vmp-t-' + k + '-' + i + '" class="' + (e ? 'is-err' : '') + '" value="' + vmpEsc(t[k]) + '" aria-label="' + (k === 'cpf' ? 'CPF' : 'Data de nascimento') + ' da vida ' + n + '"' +
+      ' aria-describedby="vmp-t-' + k + '-err-' + i + '" oninput="' + mask + 'vmpTelaSet(' + i + ',\'' + k + '\',this.value)" onblur="vmpTelaBlur(' + i + ',\'' + k + '\')">' +
+      '<div class="vmp-ferr" id="vmp-t-' + k + '-err-' + i + '">' + e + '</div></td>';
+  }
+  if (k === 'grupo') {
+    var eg = vmpTelaErro(t, 'grupo');
+    return '<td class="' + (eg ? 'is-err' : '') + '"><input type="text" inputmode="numeric" maxlength="2" placeholder="1"' + base + ' id="vmp-t-grupo-' + i + '" class="' + (eg ? 'is-err' : '') + '" value="' + vmpEsc(t.grupo) + '"' +
+      ' aria-label="Grupo da vida ' + n + ', de 1 a ' + VMP.grupos.length + '" aria-describedby="vmp-t-grupo-err-' + i + '" oninput="this.value=this.value.replace(/\\D/g,\'\');vmpTelaSet(' + i + ',\'grupo\',this.value)" onblur="vmpTelaBlur(' + i + ',\'grupo\')">' +
+      '<div class="vmp-ferr" id="vmp-t-grupo-err-' + i + '">' + eg + '</div></td>';
+  }
+  if (k === 'genero') return '<td><input type="text" maxlength="9"' + base + ' value="' + vmpEsc(t.genero) + '" aria-label="Gênero da vida ' + n + ', F ou M" oninput="vmpTelaSet(' + i + ',\'genero\',this.value)" onblur="vmpTelaGeneroBlur(' + i + ',this)"></td>';
+  return '<td><input type="text" inputmode="numeric" placeholder="0,00"' + base + ' value="' + vmpEsc(t.capital) + '" aria-label="Capital ou salário da vida ' + n + '" oninput="maskMoney(this);vmpTelaSet(' + i + ',\'capital\',this.value)"></td>';
+}
 function vmpHtmlTela() {
-  if (!VMP.tela.length) VMP.tela = [vmpTelaNova(), vmpTelaNova(), vmpTelaNova()];
-  var cap = vmpTelaPrecisaCapital();
+  if (!VMP.tela.length) for (var z = 0; z < 5; z++) VMP.tela.push(vmpTelaNova());
+  var cols = vmpTelaCols();
+  var letras = cols.map(function (c, i) { return '<th>' + String.fromCharCode(65 + i) + '</th>'; }).join('');
+  var cab = '<tr class="is-head"><td class="vmp-rn">1</td>' + cols.map(function (c) {
+    return '<td>' + c.rot + (c.obrig ? ' <span class="vmp-obrig">*</span>' : '') + '</td>';
+  }).join('') + '<td class="vmp-pl-acao"></td></tr>';
   var linhas = VMP.tela.map(function (t, i) {
-    var n = i + 1;
-    var eN = vmpTelaErro(t, 'nasc'), eC = vmpTelaErro(t, 'cpf');
-    return '<tr>' +
-      '<td class="vmp-num-td">' + n + '</td>' +
-      '<td><input type="text" autocomplete="off" value="' + vmpEsc(t.nome) + '" aria-label="Nome da vida ' + n + '" oninput="vmpTelaSet(' + i + ',\'nome\',this.value)"></td>' +
-      '<td><input type="text" inputmode="numeric" maxlength="14" autocomplete="off" id="vmp-t-cpf-' + i + '" class="' + (eC ? 'is-err' : '') + '" value="' + vmpEsc(t.cpf) + '" aria-label="CPF da vida ' + n + '" aria-describedby="vmp-t-cpf-err-' + i + '" oninput="maskCPF(this);vmpTelaSet(' + i + ',\'cpf\',this.value)" onblur="vmpTelaBlur(' + i + ',\'cpf\')"><div class="vmp-ferr" id="vmp-t-cpf-err-' + i + '">' + eC + '</div></td>' +
-      '<td><input type="text" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" id="vmp-t-nasc-' + i + '" class="' + (eN ? 'is-err' : '') + '" value="' + vmpEsc(t.nasc) + '" aria-label="Data de nascimento da vida ' + n + '" aria-describedby="vmp-t-nasc-err-' + i + '" oninput="maskDate(this);vmpTelaSet(' + i + ',\'nasc\',this.value)" onblur="vmpTelaBlur(' + i + ',\'nasc\')"><div class="vmp-ferr" id="vmp-t-nasc-err-' + i + '">' + eN + '</div></td>' +
-      '<td><select aria-label="Gênero da vida ' + n + '" onchange="vmpTelaSet(' + i + ',\'genero\',this.value)"><option value=""></option><option' + (t.genero === 'F' ? ' selected' : '') + ' value="F">Feminino</option><option' + (t.genero === 'M' ? ' selected' : '') + ' value="M">Masculino</option></select></td>' +
-      (cap ? '<td><input type="text" inputmode="numeric" placeholder="0,00" autocomplete="off" value="' + vmpEsc(t.capital) + '" aria-label="Capital ou salário da vida ' + n + '" oninput="maskMoney(this);vmpTelaSet(' + i + ',\'capital\',this.value)"></td>' : '') +
-      '<td><button type="button" class="vmp-icon-btn" onclick="vmpTelaRem(' + i + ')" title="Remover" aria-label="Remover vida ' + n + '">' + VMP_ICO.trash + '</button></td>' +
-    '</tr>';
+    return '<tr><td class="vmp-rn">' + (i + 2) + '</td>' + cols.map(function (c, ci) { return vmpTelaCelula(t, i, c, ci); }).join('') +
+      '<td class="vmp-pl-acao"><button type="button" class="vmp-icon-btn" onclick="vmpTelaRem(' + i + ')" title="Remover linha" aria-label="Remover vida ' + (i + 1) + '">' + VMP_ICO.trash + '</button></td></tr>';
   }).join('');
   return '<div class="vmp-painel">' +
     '<p class="vmp-sub" style="margin:0 0 12px">Indicado para grupos pequenos (até 2000 vidas). Só a data de nascimento é obrigatória para cotar. Se algo estiver errado, o aviso aparece no próprio campo.</p>' +
-    '<div data-vmp-novo="Novo · erro apontado no campo"><div class="vmp-tblwrap"><table class="vmp-tbl"><thead><tr><th class="vmp-num-td">#</th><th>Nome</th><th>CPF</th><th>Data de nascimento <span class="vmp-obrig">*</span></th><th>Gênero</th>' +
-      (cap ? '<th>Capital ou salário (R$)</th>' : '') + '<th><span style="position:absolute;left:-9999px">Remover</span></th></tr></thead><tbody>' + linhas + '</tbody></table></div></div>' +
+    '<p class="vmp-aviso vmp-aviso-info" style="margin-bottom:12px" data-vmp-novo="Novo · digitação em formato de planilha">' + VMP_ICO.info +
+      '<span><strong>Cole direto da sua planilha.</strong> Copie as linhas ou colunas no Excel e cole com Ctrl+V na célula onde quer começar. Novas linhas entram sozinhas. Use Enter e as setas para andar entre as células.' +
+      (VMP.grupos.length > 1 ? ' Na coluna Grupo, informe o número do grupo de cada vida. Se ficar em branco, a vida entra no Grupo 1.' : '') + '</span></p>' +
+    '<div class="vmp-tblwrap vmp-pl-wrap"><table class="vmp-sheet vmp-pl"><thead><tr><th></th>' + letras + '<th class="vmp-pl-acao"></th></tr></thead><tbody>' + cab + linhas + '</tbody></table></div>' +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px">' +
-      '<button type="button" class="vmp-btn vmp-btn-ghost vmp-btn-sm" onclick="vmpTelaAdd()">+ Adicionar vida</button>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button type="button" class="vmp-btn vmp-btn-ghost vmp-btn-sm" onclick="vmpTelaAdd()">+ Adicionar linha</button>' +
+        '<button type="button" class="vmp-btn vmp-btn-ghost vmp-btn-sm" onclick="vmpTelaColarBotao()">Colar da área de transferência</button>' +
+        '<button type="button" class="vmp-btn vmp-btn-link vmp-btn-sm" onclick="vmpTelaLimpar()">Limpar tudo</button>' +
+      '</div>' +
       '<span class="vmp-pill vmp-pill-info" id="vmp-tela-conta">' + vmpTelaContaTxt() + '</span>' +
     '</div></div>';
+}
+function vmpTelaGeneroNorm(v) {
+  var x = String(v || '').trim().toUpperCase();
+  if (!x) return '';
+  if (x[0] === 'F' || x === 'MULHER') return 'F';
+  if (x[0] === 'M' || x === 'HOMEM' || x[0] === 'H') return 'M';
+  return String(v).trim();
+}
+function vmpTelaGeneroBlur(i, el) {
+  var t = VMP.tela[i];
+  if (!t) return;
+  t.genero = vmpTelaGeneroNorm(t.genero);
+  el.value = t.genero;
+}
+function vmpTelaFoco(r, c) {
+  var el = document.querySelector('[data-pl="' + r + '-' + c + '"]');
+  if (el) { el.focus(); if (el.select) el.select(); }
+}
+function vmpTelaTecla(e, r, c) {
+  var ncol = vmpTelaCols().length;
+  if (e.key === 'Enter' || (e.key === 'ArrowDown' && !e.altKey)) {
+    e.preventDefault();
+    if (r + 1 >= VMP.tela.length) { VMP.tela.push(vmpTelaNova()); vmpRenderModo(); }
+    vmpTelaFoco(r + 1, c);
+  } else if (e.key === 'ArrowUp' && r > 0) {
+    e.preventDefault(); vmpTelaFoco(r - 1, c);
+  } else if (e.key === 'ArrowRight' && e.target.selectionStart === e.target.value.length && c + 1 < ncol) {
+    e.preventDefault(); vmpTelaFoco(r, c + 1);
+  } else if (e.key === 'ArrowLeft' && e.target.selectionStart === 0 && c > 0) {
+    e.preventDefault(); vmpTelaFoco(r, c - 1);
+  }
+}
+function vmpTelaFmtCpf(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.length < 11 && d.length >= 9) d = ('00000000000' + d).slice(-11);
+  if (d.length !== 11) return String(v).trim();
+  return d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6, 9) + '-' + d.slice(9);
+}
+function vmpTelaFmtData(v) {
+  var x = String(v || '').trim(), m;
+  if ((m = x.match(/^(\d{4})-(\d{2})-(\d{2})/))) return m[3] + '/' + m[2] + '/' + m[1];
+  if ((m = x.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))) return ('0' + m[1]).slice(-2) + '/' + ('0' + m[2]).slice(-2) + '/' + m[3];
+  return x;
+}
+function vmpTelaEhCabecalho(celulas) {
+  var t = celulas.join(' ').toLowerCase();
+  return /nome|cpf|nascimento|g[eê]nero|sexo/.test(t) && !/\d{2}\/\d{2}\/\d{4}/.test(t);
+}
+function vmpTelaAplicarTexto(texto, r, c) {
+  var linhas = String(texto).replace(/\r/g, '').split('\n');
+  while (linhas.length && !linhas[linhas.length - 1].trim()) linhas.pop();
+  if (!linhas.length) return 0;
+  var mat = linhas.map(function (l) { return l.split('\t'); });
+  if (vmpTelaEhCabecalho(mat[0])) mat.shift();
+  var cols = vmpTelaCols(), qtd = 0;
+  mat.forEach(function (cel, j) {
+    var i = r + j;
+    while (VMP.tela.length <= i) VMP.tela.push(vmpTelaNova());
+    cel.forEach(function (v, k) {
+      var col = cols[c + k];
+      if (!col) return;
+      v = String(v).trim();
+      if (col.k === 'cpf') v = vmpTelaFmtCpf(v);
+      else if (col.k === 'nasc') v = vmpTelaFmtData(v);
+      else if (col.k === 'genero') v = vmpTelaGeneroNorm(v);
+      else if (col.k === 'grupo') v = vmpGrupoNumNorm(v);
+      VMP.tela[i][col.k] = v;
+    });
+    qtd++;
+  });
+  vmpMudou();
+  vmpRenderModo();
+  vmpRenderGrupos();
+  return qtd;
+}
+function vmpTelaColar(e, r, c) {
+  var txt = (e.clipboardData || window.clipboardData).getData('text');
+  if (!txt || (txt.indexOf('\t') < 0 && txt.replace(/\r?\n$/, '').indexOf('\n') < 0)) return;
+  e.preventDefault();
+  var n = vmpTelaAplicarTexto(txt, r, c);
+  if (n) vmpToast(n + (n === 1 ? ' linha colada.' : ' linhas coladas.') + ' Confira os campos marcados em vermelho, se houver.');
+}
+function vmpTelaColarBotao() {
+  var vazia = VMP.tela.findIndex ? VMP.tela.findIndex(vmpTelaVazia) : -1;
+  var r = vazia < 0 ? VMP.tela.length : vazia;
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    navigator.clipboard.readText().then(function (txt) {
+      var n = vmpTelaAplicarTexto(txt, r, 0);
+      vmpToast(n ? n + (n === 1 ? ' linha colada.' : ' linhas coladas.') : 'Nada para colar. Copie as linhas na sua planilha primeiro.');
+    }, function () { vmpToast('Clique na primeira célula e use Ctrl+V para colar.'); });
+  } else {
+    vmpToast('Clique na primeira célula e use Ctrl+V para colar.');
+  }
+}
+function vmpTelaLimpar() {
+  VMP.tela = [];
+  vmpMudou();
+  vmpRenderModo();
+  vmpRenderGrupos();
 }
 function vmpTelaContaTxt() {
   var ok = vmpTelaValidas().length, er = vmpTelaComErro();
@@ -20772,7 +20951,7 @@ function vmpTelaBlur(i, campo) {
   if (!t) return;
   var msg = vmpTelaErro(t, campo);
   var inp = vmpEl('vmp-t-' + campo + '-' + i), err = vmpEl('vmp-t-' + campo + '-err-' + i);
-  if (inp) inp.classList.toggle('is-err', !!msg);
+  if (inp) { inp.classList.toggle('is-err', !!msg); if (inp.parentNode && inp.parentNode.classList) inp.parentNode.classList.toggle('is-err', !!msg); }
   if (err) err.textContent = msg;
   var c = vmpEl('vmp-tela-conta');
   if (c) c.textContent = vmpTelaContaTxt();
@@ -20792,9 +20971,47 @@ function vmpTelaRem(i) {
 }
 
 // ---------- etapa 2 · faixa etária (pré-simulação) ----------
+function vmpFaixaSexoQtd(gid, sx, i) {
+  var g = VMP.faixasSexo[gid] || {};
+  return parseInt((g[sx] || [])[i], 10) || 0;
+}
+function vmpFaixaQtd(gid, i) {
+  if (VMP.porSexo) return vmpFaixaSexoQtd(gid, 'h', i) + vmpFaixaSexoQtd(gid, 'm', i);
+  var l = VMP.faixas[gid] || [];
+  return parseInt(l[i], 10) || 0;
+}
+function vmpFaixaSexoTotal(sx) {
+  var t = 0;
+  VMP.grupos.forEach(function (g) { for (var i = 0; i < VMP_FAIXAS.length; i++) t += vmpFaixaSexoQtd(g.id, sx, i); });
+  return t;
+}
+function vmpFaixaSexoSet(gid, sx, i, valor) {
+  if (!VMP.faixasSexo[gid]) VMP.faixasSexo[gid] = {h: [], m: []};
+  VMP.faixasSexo[gid][sx][i] = valor;
+  vmpFaixaAtualizaTotais(gid);
+}
+function vmpFaixaPorSexo(ligado) {
+  VMP.porSexo = !!ligado;
+  if (VMP.porSexo) {
+    // Leva o que já foi digitado para a coluna de homens, para não perder o preenchimento.
+    VMP.grupos.forEach(function (g) {
+      var fs = VMP.faixasSexo[g.id];
+      var vazio = !fs || !(fs.h.concat(fs.m)).some(function (v) { return parseInt(v, 10) > 0; });
+      if (vazio) VMP.faixasSexo[g.id] = {h: (VMP.faixas[g.id] || []).slice(), m: []};
+    });
+  }
+  vmpMudou();
+  vmpRenderModo();
+  vmpRenderGrupos();
+}
+function vmpFaixaTotalGrupo(gid) {
+  var s = 0;
+  for (var i = 0; i < VMP_FAIXAS.length; i++) s += vmpFaixaQtd(gid, i);
+  return s;
+}
 function vmpFaixaTotal() {
   var s = 0;
-  for (var i = 0; i < VMP_FAIXAS.length; i++) s += parseInt(VMP.faixas[i], 10) || 0;
+  VMP.grupos.forEach(function (g) { s += vmpFaixaTotalGrupo(g.id); });
   return s;
 }
 function vmpFaixaResumoTxt() {
@@ -20802,21 +21019,83 @@ function vmpFaixaResumoTxt() {
   if (!informado || total === informado) return total + (total === 1 ? ' vida' : ' vidas');
   return total + ' de ' + informado + ' vidas informadas em Dados';
 }
-function vmpFaixaSet(i, valor) {
-  VMP.faixas[i] = valor;
+function vmpFaixaGruposSemVidas() {
+  var out = [];
+  VMP.grupos.forEach(function (g, i) { if (!vmpFaixaTotalGrupo(g.id)) out.push(i + 1); });
+  return out;
+}
+function vmpFaixaSet(gid, i, valor) {
+  if (!VMP.faixas[gid]) VMP.faixas[gid] = [];
+  VMP.faixas[gid][i] = valor;
+  vmpFaixaAtualizaTotais(gid);
+}
+function vmpFaixaAtualizaTotais(gid) {
   vmpMudou();
+  var ts = vmpEl('vmp-faixa-sexo-tot');
+  if (ts) ts.textContent = vmpFaixaSexoResumo();
   var t = vmpEl('vmp-faixa-total');
   if (t) t.textContent = vmpFaixaResumoTxt();
+  var tg = vmpEl('vmp-faixa-total-g' + gid);
+  if (tg) tg.textContent = vmpFaixaTotalGrupo(gid);
   vmpRenderGrupos();
 }
+function vmpFaixaSexoResumo() {
+  var h = vmpFaixaSexoTotal('h'), m = vmpFaixaSexoTotal('m');
+  return h + (h === 1 ? ' homem' : ' homens') + ' · ' + m + (m === 1 ? ' mulher' : ' mulheres');
+}
 function vmpHtmlFaixa() {
+  var grupos = VMP.grupos, varios = grupos.length > 1, sx = VMP.porSexo;
+  var nomeGrupo = function (g, gi) {
+    if (!varios) return 'Quantidade de vidas';
+    return 'Grupo ' + (gi + 1) + ' <span class="vcalc-req">*</span>' +
+      (g.tipos.length ? '<span class="vmp-faixa-gsub">' + vmpEsc(g.tipos.join(', ')) + '</span>' : '');
+  };
+  var cab;
+  if (!sx) {
+    cab = '<tr><th>Faixa etária</th>' + grupos.map(function (g, gi) {
+      return '<th class="vmp-num-td' + (varios ? ' vmp-faixa-gth' : '') + '">' + nomeGrupo(g, gi) + '</th>';
+    }).join('') + '</tr>';
+  } else {
+    cab = '<tr><th rowspan="2">Faixa etária</th>' + grupos.map(function (g, gi) {
+      return '<th class="vmp-faixa-gth vmp-faixa-gcol" colspan="2">' + nomeGrupo(g, gi) + '</th>';
+    }).join('') + '</tr><tr class="vmp-faixa-sxhdr">' + grupos.map(function () {
+      return '<th class="vmp-num-td vmp-faixa-gcol">Homens</th><th class="vmp-num-td">Mulheres</th>';
+    }).join('') + '</tr>';
+  }
+  var inp = function (val, rotulo, acao) {
+    return '<td class="vmp-num-td"><input type="number" min="0" autocomplete="off" value="' + vmpEsc(val || '') +
+      '" aria-label="' + rotulo + '" oninput="' + acao + '"></td>';
+  };
   var linhas = VMP_FAIXAS.map(function (f, i) {
-    return '<tr><td>' + f + '</td><td class="vmp-num-td"><input type="number" min="0" autocomplete="off" value="' + vmpEsc(VMP.faixas[i] || '') + '" aria-label="Quantidade de vidas de ' + f + '" oninput="vmpFaixaSet(' + i + ',this.value)"></td></tr>';
+    return '<tr><td>' + f + '</td>' + grupos.map(function (g, gi) {
+      var sufixo = varios ? ' no grupo ' + (gi + 1) : '';
+      if (!sx) {
+        return inp((VMP.faixas[g.id] || [])[i], 'Quantidade de vidas de ' + f + sufixo, 'vmpFaixaSet(' + g.id + ',' + i + ',this.value)');
+      }
+      var fs = VMP.faixasSexo[g.id] || {h: [], m: []};
+      return inp(fs.h[i], 'Homens de ' + f + sufixo, 'vmpFaixaSexoSet(' + g.id + ',\'h\',' + i + ',this.value)').replace('<td class="vmp-num-td">', '<td class="vmp-num-td vmp-faixa-gcol">') +
+        inp(fs.m[i], 'Mulheres de ' + f + sufixo, 'vmpFaixaSexoSet(' + g.id + ',\'m\',' + i + ',this.value)');
+    }).join('') + '</tr>';
   }).join('');
+  var span = sx ? 2 : 1, cols = grupos.length * span;
+  var totais = '';
+  if (varios) {
+    totais = '<tr class="vmp-faixa-subtot"><td>Total do grupo</td>' + grupos.map(function (g) {
+      return '<td class="vmp-num-td' + (sx ? ' vmp-faixa-gcol' : '') + '" colspan="' + span + '" id="vmp-faixa-total-g' + g.id + '">' + vmpFaixaTotalGrupo(g.id) + '</td>';
+    }).join('') + '</tr>';
+  }
+  var sexoTot = sx ? '<tr class="vmp-faixa-subtot"><td>Por sexo</td><td class="vmp-num-td" colspan="' + cols + '" id="vmp-faixa-sexo-tot">' + vmpFaixaSexoResumo() + '</td></tr>' : '';
+  var chave = '<div class="vmp-sexo-sw" data-vmp-novo="Novo · vidas por sexo">' +
+    '<label class="vmp-switch"><input type="checkbox" role="switch"' + (sx ? ' checked' : '') + ' onchange="vmpFaixaPorSexo(this.checked)"><span class="vmp-switch-trilho" aria-hidden="true"></span>' +
+    '<span class="vmp-switch-txt">Detalhar vidas por sexo</span></label>' +
+    '<p class="vmp-sexo-ajuda">' + (sx ? 'Informe quantos homens e quantas mulheres há em cada faixa etária.' :
+      'Opcional. Sem esse detalhe, todas as vidas são calculadas como do sexo masculino. Se o grupo tiver mais mulheres, detalhar pode deixar o valor melhor.') + '</p></div>';
   return '<div class="vmp-painel">' +
     '<p class="vmp-aviso" style="margin-bottom:12px">' + VMP_ICO.warn + '<span><strong>Pré-simulação.</strong> O valor é uma estimativa por faixa etária, para você ter uma referência rápida. Para gerar a proposta, a massa de vidas com a data de nascimento será solicitada e o valor pode mudar.</span></p>' +
-    '<div class="vmp-tblwrap vmp-faixas"><table class="vmp-tbl"><thead><tr><th>Faixa etária</th><th class="vmp-num-td">Quantidade de vidas</th></tr></thead><tbody>' + linhas +
-      '<tr><td><strong>Total</strong></td><td class="vmp-num-td"><strong id="vmp-faixa-total">' + vmpFaixaResumoTxt() + '</strong></td></tr></tbody></table></div>' +
+    chave +
+    (varios ? '<p class="vmp-faixa-dica">Informe a quantidade de vidas de cada grupo por faixa etária. Todos os grupos precisam ter vidas.</p>' : '') +
+    '<div class="vmp-tblwrap vmp-faixas' + (varios || sx ? ' vmp-faixas-multi' : '') + '"><table class="vmp-tbl"><thead>' + cab + '</thead><tbody>' + linhas + totais + sexoTot +
+      '<tr><td><strong>Total</strong></td><td class="vmp-num-td" colspan="' + cols + '"><strong id="vmp-faixa-total">' + vmpFaixaResumoTxt() + '</strong></td></tr></tbody></table></div>' +
     '</div>';
 }
 
@@ -20825,7 +21104,7 @@ function vmpMassaCotacao() {
   if (VMP.modo === 'planilha' && VMP.massa) return VMP.massa;
   if (VMP.modo === 'tela') {
     var l = vmpTelaValidas().map(function (t, i) {
-      return {i: i, linha: i + 1, mat: '', nome: t.nome, cpf: t.cpf, nasc: t.nasc, genero: t.genero, cargo: '', salario: vmpNum(t.capital)};
+      return {i: i, linha: i + 1, mat: '', nome: t.nome, cpf: t.cpf, nasc: t.nasc, genero: t.genero, cargo: '', salario: vmpNum(t.capital), grupo: vmpGrupoNumNorm(t.grupo)};
     });
     return {origem: 'tela', arquivo: 'Vidas digitadas em tela', vidas: l, quando: new Date(), comNome: true, comCpf: true};
   }
@@ -20837,6 +21116,9 @@ function vmpTotalVidas() {
   return m ? m.vidas.length : 0;
 }
 function vmpGrupoDaVida(v) {
+  if (VMP.grupos.length < 2) return 0;
+  if (v.grupo && vmpGrupoNumValido(v.grupo)) return parseInt(vmpGrupoNumNorm(v.grupo), 10) - 1;
+  if (!v.cargo || v.grupo === '') return 0;
   var cat = v.cargo === 'Sócio' ? 'Sócios' : (v.cargo === 'Diretor' ? 'Diretores' : 'Funcionários');
   for (var i = 0; i < VMP.grupos.length; i++) if (VMP.grupos[i].tipos.indexOf(cat) >= 0) return i;
   return 0;
@@ -20844,8 +21126,13 @@ function vmpGrupoDaVida(v) {
 function vmpVidasPorGrupo() {
   var n = VMP.grupos.length, out = [], i;
   for (i = 0; i < n; i++) out.push(0);
-  if (VMP.modo === 'planilha' && VMP.massa) {
-    VMP.massa.vidas.forEach(function (v) { out[vmpGrupoDaVida(v)]++; });
+  if ((VMP.modo === 'planilha' && VMP.massa) || VMP.modo === 'tela') {
+    var mc = vmpMassaCotacao();
+    if (mc) mc.vidas.forEach(function (v) { out[vmpGrupoDaVida(v)]++; });
+    return out;
+  }
+  if (VMP.modo === 'faixa') {
+    VMP.grupos.forEach(function (g, gi) { out[gi] = vmpFaixaTotalGrupo(g.id); });
     return out;
   }
   var total = vmpTotalVidas();
@@ -20925,11 +21212,6 @@ function vmpRenderCalculo() {
       '</div></div></div>';
   }).join('');
   var aviso = '';
-  if (c.estimativa) {
-    aviso = '<div class="vmp-aviso" style="margin-bottom:16px;align-items:center" data-vmp-novo="Novo · pré-simulação com aviso">' + VMP_ICO.warn +
-      '<span style="flex:1"><strong>Pré-simulação por faixa etária.</strong> O valor abaixo é uma estimativa para ' + c.vidas + ' vidas. Para confirmar o valor e seguir para a proposta, envie a massa de vidas.</span>' +
-      '<button type="button" class="vmp-btn vmp-btn-azure vmp-btn-sm" onclick="vmpFaixaParaMassa()">Enviar massa de vidas</button></div>';
-  }
   var total = VMP.grupos.length > 1 ? '<p class="vmp-sub" style="margin:14px 0 0;text-align:right">Prêmio mensal total dos ' + VMP.grupos.length + ' grupos: <strong style="color:#008C50;font-size:16px">R$ ' + vmpBRL(c.total) + '</strong></p>' : '';
   el.innerHTML = '<div class="vcalc-card">' +
     '<div class="vcalc-card-hdr"><h2 class="vcalc-card-title">Vida Coletivo - Multiproteção</h2><span class="vcalc-card-hint">Veja características do produto</span></div>' +
@@ -20966,7 +21248,7 @@ function vmpAvancar(n) {
     var vidasOk = !isNaN(v) && v >= VMP_LIM.vidasMin && v <= VMP_LIM.vidasMax;
     if (!docOk) e.push('Informe o ' + VC_DOC_DEFS[tipo].label + ' completo do estipulante.');
     if (!razaoOk) e.push('Informe a razão social.');
-    if (!vidasOk) e.push('Informe o número de vidas total (de ' + VMP_LIM.vidasMin + ' a ' + VMP_LIM.vidasMax + ').');
+    if (!vidasOk) e.push('Informe o número de vidas total (de ' + VMP_LIM.vidasMin + ' a ' + VMP_LIM.vidasMax.toLocaleString('pt-BR') + ').');
     vmpMarca('vmp-cnpj-box', !docOk);
     vmpMarca('vmp-razao-box', !razaoOk);
     vmpMarca('vmp-num-vidas-box', !vidasOk);
@@ -20990,7 +21272,10 @@ function vmpAvancar(n) {
       else if (vmpTelaValidas().length < VMP_LIM.vidasMin) e.push('Informe ao menos ' + VMP_LIM.vidasMin + ' vidas com data de nascimento.');
     }
     if (VMP.modo === 'faixa' && vmpFaixaTotal() < VMP_LIM.vidasMin) e.push('Informe a quantidade de vidas por faixa etária (mínimo de ' + VMP_LIM.vidasMin + ').');
-    if (vmpTotalVidas() > VMP_LIM.vidasMax) e.push('O total de vidas (' + vmpTotalVidas() + ') passa do limite de ' + VMP_LIM.vidasMax + ' do produto.');
+    if (VMP.modo === 'faixa' && VMP.grupos.length > 1) {
+      vmpFaixaGruposSemVidas().forEach(function (n) { e.push('Informe a quantidade de vidas por faixa etária do Grupo ' + n + '.'); });
+    }
+    if (vmpTotalVidas() > VMP_LIM.vidasMax) e.push('O total de vidas (' + vmpTotalVidas() + ') passa do limite de ' + VMP_LIM.vidasMax.toLocaleString('pt-BR') + ' do produto.');
     vmpErros('vmp-s2-erros', e);
     if (e.length) return;
     vmpCalcular();
@@ -21115,14 +21400,14 @@ function vmpImpFiliais() {
 }
 // Linhas da planilha de exemplo: título, linha em branco, cabeçalho e dados.
 function vmpImpLinhas() {
-  var hoje = new Date(), fil = vmpImpFiliais();
-  var l = [
-    ['Relação de colaboradores – ' + vmpDois(hoje.getMonth() + 1) + '/' + hoje.getFullYear(), '', '', '', '', '', '', ''],
-    ['', '', '', '', '', '', '', ''],
-    VMP_COLS_AMOSTRA.slice()
-  ];
+  var hoje = new Date(), fil = vmpImpFiliais(), cols = vmpImpCols(), comGrupo = cols.length > VMP_COLS_AMOSTRA.length;
+  var branca = cols.map(function () { return ''; }), titulo = branca.slice();
+  titulo[0] = 'Relação de colaboradores – ' + vmpDois(hoje.getMonth() + 1) + '/' + hoje.getFullYear();
+  var l = [titulo, branca, cols];
   (VMPI.rows || []).forEach(function (v) {
-    l.push([v.mat, v.nome, v.cpf, v.nasc, v.genero, v.cargo, vmpBRL(v.salario), fil[v.i % fil.length]]);
+    var r = [v.mat, v.nome, v.cpf, v.nasc, v.genero, v.cargo];
+    if (comGrupo) r.push(v.grupo || '');
+    l.push(r.concat([vmpBRL(v.salario), fil[v.i % fil.length]]));
   });
   return l;
 }
@@ -21147,6 +21432,8 @@ function vmpImpCarregar(nome) {
   }
   VMPI.arquivo = nome;
   VMPI.rows = vmpAmostra(n, !impl);
+  if (VMP.grupos.length > 1) VMPI.rows.forEach(function (v) { delete v.grupo; v.grupo = String(vmpGrupoDaVida(v) + 1); });
+  if (VMP.grupos.length > 1 && VMPI.rows[9]) VMPI.rows[9].grupo = '';
   VMPI.header = 3;
   vmpImpDetectar();
   vmpImpRender();
@@ -21340,12 +21627,13 @@ function vmpImpRender() {
   if (VMPI.passo === 1) {
     if (!VMPI.arquivo) {
       h += (impl ? '<p class="vmp-aviso vmp-aviso-info" style="margin-bottom:12px">' + VMP_ICO.info + '<span>Na implantação são obrigatórios <strong>nome, CPF e data de nascimento</strong> de cada vida. O arquivo é conferido aqui antes de seguir para a operação.</span></p>' : '') +
+        (VMP.grupos.length > 1 ? '<p class="vmp-aviso vmp-aviso-info" style="margin-bottom:12px" data-vmp-novo="Novo · coluna de grupo">' + VMP_ICO.info + '<span>Esta cotação tem <strong>' + VMP.grupos.length + ' grupos</strong>. Inclua na planilha uma coluna com o número do grupo de cada vida (1 a ' + VMP.grupos.length + '). Se a célula ficar em branco, a vida entra no Grupo 1.</span></p>' : '') +
         '<div class="vmp-drop"><p><strong>Envie a planilha de vidas</strong><br>Formatos aceitos: .xlsx e .csv, até 50 MB. Pode ser a planilha que a empresa já usa, sem seguir um modelo.</p>' +
         '<div class="vmp-drop-acoes"><button type="button" class="vmp-btn vmp-btn-azure" onclick="vmpEl(\'vmp-file\').click()">' + VMP_ICO.up + ' Selecionar arquivo</button>' +
         '<button type="button" class="vmp-btn vmp-btn-ghost" onclick="vmpImpExemplo()">Usar planilha de exemplo</button></div></div>';
     } else {
       var linhas = vmpImpLinhas(), mostra = Math.min(linhas.length, 7);
-      var letras = VMP_COLS_AMOSTRA.map(function (x, i) { return '<th>' + String.fromCharCode(65 + i) + '</th>'; }).join('');
+      var letras = vmpImpCols().map(function (x, i) { return '<th>' + String.fromCharCode(65 + i) + '</th>'; }).join('');
       var prev = '';
       for (var i = 0; i < mostra; i++) {
         var ln = i + 1;
@@ -21423,7 +21711,12 @@ function vmpImpConcluir() {
   VMPI.crit.forEach(function (c) { if (!c.v._rem && c.estado === 'ok') c.v[c.campo] = c.novo; });
   var vidas = VMPI.rows.filter(function (v) { return !v._rem; });
   var comNome = VMPI.reuso || VMPI.mapa.nome >= 0, comCpf = VMPI.reuso || VMPI.mapa.cpf >= 0;
-  vidas.forEach(function (v) { if (!comNome) v.nome = ''; if (!comCpf) v.cpf = ''; delete v._rem; });
+  var colGrupo = vmpImpCols().indexOf('Grupo');
+  vidas.forEach(function (v) {
+    if (!comNome) v.nome = ''; if (!comCpf) v.cpf = ''; delete v._rem;
+    if (VMP.grupos.length < 2) delete v.grupo;
+    else if (VMPI.mapa.grupo !== colGrupo) delete v.grupo;
+  });
   var massa = {origem: 'planilha', arquivo: VMPI.arquivo, vidas: vidas, quando: new Date(), comNome: comNome, comCpf: comCpf};
   vmpModalFechar('vmp-imp-overlay');
   if (VMPI.momento === 'cotacao') {
@@ -21658,9 +21951,18 @@ function vmpExemplo() {
       VMP.tela = vmpAmostra(5, false).map(function (v) { return {nome: v.nome, cpf: v.cpf, nasc: v.nasc, genero: v.genero, capital: vmpBRL(v.salario)}; });
     }
     if (VMP.modo === 'faixa') {
-      var n = vmpEstip().vidas || 48, pesos = [4, 22, 30, 24, 14, 5, 1, 0], soma = 0;
-      VMP.faixas = pesos.map(function (p) { var q = Math.floor(n * p / 100); soma += q; return q ? String(q) : ''; });
-      VMP.faixas[2] = String((parseInt(VMP.faixas[2], 10) || 0) + (n - soma));
+      var n = vmpEstip().vidas || 48, pesos = [4, 22, 30, 24, 14, 5, 1, 0], ng = VMP.grupos.length;
+      VMP.faixas = {};
+      VMP.grupos.forEach(function (g, gi) {
+        var ngr = Math.floor(n / ng) + (gi < n % ng ? 1 : 0), soma = 0;
+        var l = pesos.map(function (p) { var q = Math.floor(ngr * p / 100); soma += q; return q ? String(q) : ''; });
+        l[2] = String((parseInt(l[2], 10) || 0) + (ngr - soma));
+        VMP.faixas[g.id] = l;
+        VMP.faixasSexo[g.id] = {
+          h: l.map(function (q) { var n2 = parseInt(q, 10) || 0; return n2 ? String(Math.ceil(n2 * 0.45)) : ''; }),
+          m: l.map(function (q) { var n2 = parseInt(q, 10) || 0; return n2 ? String(n2 - Math.ceil(n2 * 0.45)) : ''; })
+        };
+      });
     }
     vmpMudou();
     vmpRenderModo();
