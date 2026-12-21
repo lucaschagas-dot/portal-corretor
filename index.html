@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
+<head><script src="/.well-known/figma/preview.js" blocking="render"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portal do Corretor — Seguros Unimed</title>
+<link rel="stylesheet" href="/acelera/screen.css">
+<script type="module" src="/acelera/screen.js"></script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1343,8 +1345,12 @@ var AUTH_ALLOWED = [
   'lucas.chagas@segurosunimed.com.br',
   'daniel.amorim@segurosunimed.com.br',
   'nathalia.melo@segurosunimed.com.br',
+  'nathalia.belo@segurosunimed.com.br',
   'camila.roquim.cs@segurosunimed.com.br',
   'isabela.pazetto@segurosunimed.com.br',
+  'mayara.meira@segurosunimed.com.br',
+  'dayse@segurosunimed.com.br',
+  'bruno.durval@segurosunimed.com.br',
   'flavia.berchielli@segurosunimed.com.br',
   'tatiane.leite.mind@segurosunimed.com.br',
   'tamyris.cardozo@segurosunimed.com.br',
@@ -1469,6 +1475,8 @@ function authLogout(){
 <!-- CONTENT -->
 <div id="app-content">
   <div class="content-inner">
+
+    <section id="page-acelera-corporativo" class="page" aria-label="Acelera Corporativo" data-node-id="1605:1257" data-name="acelera corporativo nova cotação 2"></section>
 
     <!-- HOME PAGE -->
     <div id="page-home" class="page active page-home">
@@ -7837,6 +7845,8 @@ function handleRoute() {
   document.body.classList.toggle('padm-mode', path === '/portal-admin');
   // O Endosso roda dentro da réplica do portal de cotações, com header próprio
   document.body.classList.toggle('evp-mode', path === '/vida/endosso');
+  const aceleraQuote = ['/acelera-corporativo/nova-cotacao', '/acelera-corporativo/nova-cotacao/anexos', '/acelera-corporativo/nova-cotacao/cenarios'].includes(path);
+  document.body.classList.toggle('acelera-mode', path === '/acelera-corporativo' || aceleraQuote);
 
   const portalName = document.getElementById('portal-name');
   const breadcrumb = document.getElementById('header-breadcrumb');
@@ -7849,6 +7859,10 @@ function handleRoute() {
     portalName.textContent = 'Portal do Corretor';
     breadcrumb.style.display = 'none';
     startCarousel();
+  } else if (path === '/acelera-corporativo' || aceleraQuote) {
+    document.getElementById('page-acelera-corporativo').classList.add('active');
+    stopCarousel();
+    routeInit('aceleraCorporativoInit');
   } else if (path === '/noticias') {
     document.getElementById('page-noticias').classList.add('active');
     portalName.textContent = 'Notícias';
@@ -8268,6 +8282,10 @@ function selectMenuItem(segId, label) {
       sbtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (sub3) { abrirTerceiroNivel(segId, item.label, subLabel, sub3, sbtn); return; }
+        if (item.label === 'Acelera' && subLabel === 'Acelera Corporativo') {
+          navigate('/acelera-corporativo');
+          return;
+        }
         const specialRoutes = { 'RCP Individual': '/cotador/rcp', 'Consultar Apólices Master': '/consultar/apolices-master', 'Consultar Apólices': '/consultar/apolices', 'Consultar Clientes': '/consultar/clientes', 'Consultar Corretor': '/consultar/corretor', 'Extrato de Comissão': '/consultar/extrato-comissao', 'Central de Documentos': '/consultar/central-documentos', '2ª Via de Apólices': '/2via/apolices', 'Testando aqui': '/cotador/testando-aqui', 'Novo | Aviso Digital': '/sinistros/aviso-digital' };
         if (item.label === 'Renovação' && subLabel === 'RCP Individual') {
           navigate('/renovacao/rcp');
@@ -12558,7 +12576,6 @@ var PV_EXTERNOS = {
   'Formulários de Sinistro': 'https://www.segurosunimed.com.br/formularios-da-previdencia',
   'Acelera PME': 'http://segurosunimed.test.planium.io/web/login/sso',
   'Orçamento PME': 'http://segurosunimed.test.planium.io/web/login/sso',
-  'Acelera Corporativo': 'https://cotador-corretor-hml.segurosunimed.com.br/cotador/saude',
   'Guia Médico': 'https://www.segurosunimed.com.br/guia-medico/'
 };
 
@@ -15929,6 +15946,7 @@ function smRota(segId, itemLabel, subLabel, sub3Label) {
     return null;
   }
   if (subLabel) {
+    if (itemLabel === 'Acelera' && subLabel === 'Acelera Corporativo') return '/acelera-corporativo';
     if (segId === 'previdencia') {
       if (PV_EXTERNOS[subLabel]) return 'externo:' + PV_EXTERNOS[subLabel];
       var rp = PV_ROTAS_MENU[itemLabel + '|' + subLabel];
